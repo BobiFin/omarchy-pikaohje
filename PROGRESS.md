@@ -17,9 +17,11 @@
 - Suomenkielinen README ja palautusohje kirjoitettu.
 - Viimeinen tarkistus: 16/16 testiä sekä Pythonin käännöstarkistus onnistuvat.
 - JSON-haku palautti 3 kuvakaappausosumaa. Oma Super + Ctrl + F1 tunnistettiin käyttäjän bindings.lua-lähderiviltä.
+- Toteutuscommit `4806a09` pushattu repoon `https://github.com/BobiFin/omarchy-pikaohje`. GitHubin main-haaran koko SHA vastasi paikallista committia.
+- Repon näkyvyys tarkistettu GitHub API:sta: `PRIVATE`.
 
 ## Jäljellä
-- Committaa ja pushaa uuteen yksityiseen GitHub-repoon.
+- Ei avoimia toteutustehtäviä. Fyysisen näppäimistön käyttökokeesta ei vielä ole käyttäjän vahvistusta; automaattinen työpöytätesti ja Hyprlandin exec-käynnistys on varmennettu erikseen.
 
 ## Seuraava askel
-Tarkista diff ja vie valmis toteutus yksityiseen GitHub-repoon. Käyttäjän fyysisen pikanäppäinkokeen havainto on vielä avoin; se ei estä ikkunan käyttöä suoralla käynnistyskomennolla.
+Avaa pikaohje yhdistelmällä Super + Ctrl + F1 tai komennolla `python3 ~/Work/omarchy-pikaohje/pikaohje.py`. Jos fyysinen yhdistelmä ei toimi, tarkista näppäimistöltä tuleva F1-näppäin ja mahdollinen Fn-tila.
