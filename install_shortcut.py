@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Lisää vapaa Super + Ctrl + F1 käyttäjän bindings.lua-tiedostoon varmuuskopioiden."""
+"""Asenna pikanäppäin, sovellusvalikon käynnistin ja kuvake käyttäjälle."""
 from datetime import datetime
 import json
 from pathlib import Path
@@ -13,6 +13,37 @@ from bindings import load_bindings
 START = "-- BEGIN omarchy-pikaohje"
 END = "-- END omarchy-pikaohje"
 COMBO = "SUPER + CTRL + F1"
+
+
+def desktop_argument(value):
+    """Lainaa Exec-argumentti desktop-tiedoston kahden jäsennyskierroksen läpi."""
+    value = str(value).replace("%", "%%")
+    for character in ('\\', '"', '`', '$'):
+        value = value.replace(character, '\\' + character)
+    return '"' + value.replace('\\', '\\\\') + '"'
+
+
+def install_launcher(home, script, executable):
+    data = home / ".local/share"
+    icon = data / "icons/hicolor/scalable/apps/fi.tomi.OmarchyPikaohje.svg"
+    desktop = data / "applications/fi.tomi.OmarchyPikaohje.desktop"
+    icon.parent.mkdir(parents=True, exist_ok=True)
+    desktop.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(script.parent / "assets/omarchy-pikaohje.svg", icon)
+    command = " ".join(desktop_argument(arg) for arg in (executable, script))
+    desktop.write_text(
+        "[Desktop Entry]\nType=Application\nName=Omarchy-pikaohje\n"
+        "Comment=Suomenkielinen haettava pikanäppäinohje\n"
+        f"Exec={command}\nIcon=fi.tomi.OmarchyPikaohje\n"
+        "Terminal=false\nCategories=Utility;Documentation;\n"
+        "Keywords=Omarchy;pikaohje;pikanäppäimet;ohje;shortcuts;help;\n"
+        "StartupWMClass=fi.tomi.OmarchyPikaohje\n", encoding="utf-8")
+    if shutil.which("update-desktop-database"):
+        subprocess.run(["update-desktop-database", str(desktop.parent)], check=True, timeout=10)
+    if shutil.which("gtk-update-icon-cache"):
+        subprocess.run(["gtk-update-icon-cache", "-f", "-t", str(data / "icons/hicolor")],
+                       check=True, timeout=10)
+    return desktop
 
 
 def install(path, bindings, command):
@@ -37,11 +68,13 @@ def main():
         script = Path(__file__).resolve().with_name("pikaohje.py")
         command = shlex.join([sys.executable, str(script)])
         backup = install(Path.home() / ".config/hypr/bindings.lua", bindings, command)
-    except (OSError, RuntimeError, subprocess.TimeoutExpired) as error:
+        desktop = install_launcher(Path.home(), script, sys.executable)
+    except (OSError, RuntimeError, subprocess.SubprocessError) as error:
         print("Virhe: " + str(error), file=sys.stderr)
         return 1
     print("Pikanäppäin: Super + Ctrl + F1")
     print("Varmuuskopio: " + str(backup) if backup else "Pikanäppäin on jo asennettu.")
+    print("Sovellusvalikon käynnistin: " + str(desktop))
     print("Varmista asetukset: hyprctl reload ja hyprctl configerrors")
     return 0
 

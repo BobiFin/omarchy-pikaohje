@@ -9,6 +9,9 @@ tunnistettujen asetusten lähdetiedostot. Hakutuloksista ei suoriteta komentoja.
 **Super + Ctrl + F1** avaa ikkunan. Super tarkoittaa Windows- tai ⌘-näppäintä.
 **Esc** sulkee ikkunan heti, myös silloin kun hakukentässä on tekstiä.
 
+Sovellusvalikosta ohje löytyy nimellä **Omarchy-pikaohje** tai hakusanalla
+`pikaohje`. Oma kuvake yhdistää näppäimistön ja hakua kuvaavan suurennuslasin.
+
 Voit avata sen myös päätteestä:
 
 ```bash
@@ -63,12 +66,14 @@ python3 ~/Work/omarchy-pikaohje/pikaohje.py --list --query kuvakaappaus
 python3 ~/Work/omarchy-pikaohje/pikaohje.py --json --query 'super ctrl'
 ```
 
-## Pikanäppäimen asennus ja poisto
+## Asennus ja poisto
 
-Pikanäppäin on asennettu tähän koneeseen. Asennusohjelman voi ajaa uudelleen:
+Asennus lisää pikanäppäimen, sovellusvalikon käynnistimen ja SVG-kuvakkeen.
+Kloonaa projekti haluamaasi pysyvään kansioon ja aja sen asentaja:
 
 ```bash
-python3 ~/Work/omarchy-pikaohje/install_shortcut.py
+cd ~/Work/omarchy-pikaohje
+python3 install_shortcut.py
 hyprctl reload
 hyprctl configerrors
 ```
@@ -78,7 +83,11 @@ Asennus tarkistaa, onko **Super + Ctrl + F1** vapaa, ja lisää sen
 Ennen muutosta tehdään täysi varmuuskopio samaan kansioon nimellä
 `bindings.lua.bak.pikaohje.<aikaleima>`. Saman asennuksen uusiminen ei muuta
 tiedostoa eikä tee uusia kopioita. Jos projektin sijainti vaihtuu, asennettu
-komentopolku on päivitettävä.
+komentopolku on päivitettävä. Sovellusvalikon käynnistin kirjoitetaan tiedostoon
+`~/.local/share/applications/fi.tomi.OmarchyPikaohje.desktop` ja kuvake tiedostoon
+`~/.local/share/icons/hicolor/scalable/apps/fi.tomi.OmarchyPikaohje.svg`.
+Asentaja päivittää nämä tiedostot myös uusinta-asennuksessa ja päivittää
+sovellus- ja kuvakevälimuistit, jos niiden työkalut ovat saatavilla.
 
 Poista asennus poistamalla vain nämä merkityt rivit `bindings.lua`-tiedostosta:
 
@@ -89,6 +98,8 @@ o.bind("SUPER + CTRL + F1", "Suomenkielinen pikanäppäinohje", "...")
 ```
 
 Suorita sitten `hyprctl reload` ja `hyprctl configerrors`.
+Poista lisäksi yllä mainitut `.desktop`- ja `.svg`-tiedostot, jos haluat poistaa
+sovellusvalikon käynnistimen ja kuvakkeen.
 Voit myös palauttaa varmuuskopion, jos sen jälkeen ei ole tehty muita muutoksia.
 Omarchyn järjestelmätiedostoja ei muuteta asennuksen tai käytön yhteydessä.
 
